@@ -79,7 +79,7 @@ class CSV_Exporter {
 		$columns   = $this->get_user_columns( $fields );
 		$row_count = 0;
 		$page      = 1;
-		$is_done   = false;
+		$is_done   = array() === $user_ids;
 
 		// UTF-8 byte-order mark, so Excel reads accented names correctly.
 		fwrite( $handle, "\xEF\xBB\xBF" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- Output stream, not a file.
